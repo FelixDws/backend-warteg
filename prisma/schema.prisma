@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(100)
+  email      String   @unique @db.VarChar(150)
+  phone      String   @default("") @db.VarChar(30)
+  password   String   @db.VarChar(255)
+  role       String   @default("user") @db.VarChar(10) // 'admin' | 'user'
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  @@map("users")
+}
+
+model Menu {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(100)
+  category     String   @db.VarChar(20) // Nasi | Lauk | Sayur | Minuman
+  price        Int
+  description  String   @default("")
+  image_url    String?  // foto dari internet
+  image_base64 String?  // foto dari galeri/kamera (base64), disimpan langsung di Neon
+  created_at   DateTime @default(now()) @db.Timestamp(6)
+  updated_at   DateTime @updatedAt @db.Timestamp(6)
+
+  @@map("menus")
+}
